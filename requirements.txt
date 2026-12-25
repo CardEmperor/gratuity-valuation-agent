@@ -1,0 +1,6 @@
+numpy
+pandas
+PyYAML
+openpyxl
+python-docx
+pytest

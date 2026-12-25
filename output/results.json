@@ -1,0 +1,353 @@
+{
+ "entity": "Sample Engineering Ltd (fictional)",
+ "opening_date": "2025-03-31",
+ "closing_date": "2026-03-31",
+ "closing_date_text": "31 March 2026",
+ "data": {
+  "rows_received": 1230,
+  "blocking": 19,
+  "queries": 5,
+  "queries_open": 4,
+  "corrected": 13,
+  "excluded": 3,
+  "accepted": 1,
+  "members_valued": 1227
+ },
+ "assumptions": {
+  "opening": {
+   "discount_rate": 0.0655,
+   "salary_growth": 0.07,
+   "attrition": {
+    "under_30": 0.12,
+    "age_30_to_44": 0.07,
+    "age_45_plus": 0.03
+   },
+   "mortality_multiplier": 1.0,
+   "disability_loading": 0.05
+  },
+  "amendment": {
+   "discount_rate": 0.065,
+   "salary_growth": 0.07,
+   "attrition": {
+    "under_30": 0.12,
+    "age_30_to_44": 0.07,
+    "age_45_plus": 0.03
+   },
+   "mortality_multiplier": 1.0,
+   "disability_loading": 0.05
+  },
+  "closing": {
+   "discount_rate": 0.07,
+   "salary_growth": 0.075,
+   "attrition": {
+    "under_30": 0.14,
+    "age_30_to_44": 0.08,
+    "age_45_plus": 0.03
+   },
+   "mortality_multiplier": 1.0,
+   "disability_loading": 0.05
+  }
+ },
+ "sources": {
+  "discount_rate": "Ind AS 19 para 83 / AS 15 para 78: government bond yields. 10-year G-sec 6.58% on 28 Mar 2025 (Informist, Crisil), 6.53% on 21 Nov 2025 (Business Recorder), 7.04% on 31 Mar 2026 (ICRA). Press-reported, not the FBIL curve: the actuary should replace them.",
+  "salary_growth": "basis: SYNTHETIC. Must reflect inflation, seniority, promotion and market supply and demand (AS 15 para 120(l)).",
+  "attrition": "basis: SYNTHETIC. Should come from the employer's own exit experience.",
+  "mortality": "IALM (2012-14) Ult., Institute of Actuaries of India. Male assured lives, applied to all members.",
+  "disability_loading": "basis: SYNTHETIC. 5% of the mortality rate added for disablement."
+ },
+ "plan": {
+  "retirement_age": 60,
+  "act_1972": {
+   "wage_basis": "basic_plus_da",
+   "days_per_year": 15,
+   "month_divisor": 26,
+   "ceiling": 2000000,
+   "vesting_years": 5,
+   "fixed_term_vesting_years": 5,
+   "death_pro_rata": false
+  },
+  "code_2020": {
+   "wage_basis": "code_faq",
+   "days_per_year": 15,
+   "month_divisor": 26,
+   "ceiling": 2000000,
+   "vesting_years": 5,
+   "fixed_term_vesting_years": 1,
+   "death_pro_rata": true
+  },
+  "ceiling_attribution": "formula"
+ },
+ "closing_summary": {
+  "members": 1227,
+  "dbo": 225338410.65112567,
+  "service_cost": 21835709.730999656,
+  "duration": 9.288233261355188,
+  "vested_dbo": 202181844.03269374,
+  "total_monthly_wage": 42237939.0,
+  "average_age": 35.0110334047919,
+  "average_past_service": 7.804226933690792
+ },
+ "movement": {
+  "obligation": {
+   "opening": 167309481.90063164,
+   "service_cost": 19921890.020653687,
+   "interest": 11802768.918212105,
+   "past_service_cost": 40677210.86469343,
+   "loss_experience": 576538.4872230291,
+   "loss_demographic": -866486.155333221,
+   "loss_financial": 246203.61504498124,
+   "benefits_paid": 14329197.0,
+   "closing": 225338410.65112567
+  },
+  "fund": {
+   "opening": 185000000.0,
+   "interest": 12226119.241717275,
+   "return_above_interest": 435077.75828272477,
+   "contributions": 40000000.0,
+   "benefits_paid": 14329197.0,
+   "closing": 223332000.0,
+   "actual_return": 12661197.0,
+   "as15_expected_return": 13102243.36664244
+  },
+  "as15": {
+   "past_service_cost_vested": 36395694.44566641,
+   "past_service_cost_unvested": 4281516.41902702,
+   "average_years_to_vest": 1.3792486280560534,
+   "past_service_cost_unrecognised": 3176654.052854815
+  },
+  "amendment": {
+   "members": 1239,
+   "obligation_old_rules": 182018183.22269794,
+   "obligation_new_rules": 222695394.08739138,
+   "monthly_wage_old_rules": 35311596.0,
+   "monthly_wage_new_rules": 42647575.0
+  },
+  "opening_summary": {
+   "members": 1257,
+   "dbo": 167309481.90063164,
+   "service_cost": 10935662.042484622,
+   "duration": 9.92627498723601,
+   "vested_dbo": 146885504.40973014,
+   "total_monthly_wage": 33694049.0,
+   "average_age": 34.416171833352664,
+   "average_past_service": 7.324391212087056
+  }
+ },
+ "ind_as_19": {
+  "profit_and_loss": {
+   "current_service_cost": 19921890.020653687,
+   "past_service_cost": 40677210.86469343,
+   "net_interest": -423350.32350517064,
+   "total": 60175750.56184195
+  },
+  "oci": {
+   "loss_experience": 576538.4872230291,
+   "loss_demographic": -866486.155333221,
+   "loss_financial": 246203.61504498124,
+   "return_above_interest": -435077.75828272477,
+   "total": -478821.81134793535
+  },
+  "balance_sheet": {
+   "obligation": 225338410.65112567,
+   "fund": 223332000.0,
+   "net_liability": 2006410.6511256695
+  },
+  "net_liability_movement": {
+   "opening": -17690518.099368364,
+   "profit_and_loss": 60175750.56184195,
+   "oci": -478821.81134793535,
+   "contributions": -40000000.0,
+   "closing": 2006410.6511256695
+  },
+  "expected_contribution_next_year": 20000000
+ },
+ "as_15": {
+  "profit_and_loss": {
+   "current_service_cost": 19921890.020653687,
+   "interest_cost": 11802768.918212105,
+   "expected_return_on_assets": -13102243.36664244,
+   "net_actuarial_loss": 397302.31357722916,
+   "past_service_cost_recognised": 37500556.81183862,
+   "total": 56520274.6976392
+  },
+  "balance_sheet": {
+   "obligation": 225338410.65112567,
+   "fund": 223332000.0,
+   "deficit": 2006410.6511256695,
+   "unrecognised_past_service_cost": -3176654.052854815,
+   "net_liability": -1170243.4017291456
+  },
+  "fund": {
+   "opening": 185000000.0,
+   "expected_return": 13102243.36664244,
+   "actuarial_gain": -441046.36664243974,
+   "contributions": 40000000.0,
+   "benefits_paid": -14329197.0,
+   "closing": 223332000.0
+  },
+  "experience": {
+   "obligation_loss": 576538.4872230291,
+   "asset_gain": -441046.36664243974
+  }
+ },
+ "sensitivities": {
+  "assumptions": [
+   {
+    "scenario": "Discount rate +1.0%",
+    "dbo": 207135862.03389522,
+    "change": -18202548.617230445,
+    "percent": -0.080778721056181
+   },
+   {
+    "scenario": "Discount rate -1.0%",
+    "dbo": 246442762.2576418,
+    "change": 21104351.606516123,
+    "percent": 0.09365625481041662
+   },
+   {
+    "scenario": "Salary growth +1.0%",
+    "dbo": 243851610.86322212,
+    "change": 18513200.212096453,
+    "percent": 0.08215732133106696
+   },
+   {
+    "scenario": "Salary growth -1.0%",
+    "dbo": 207677834.33734748,
+    "change": -17660576.31377819,
+    "percent": -0.07837357272001319
+   },
+   {
+    "scenario": "Attrition rates x 1.50",
+    "dbo": 222652384.71256155,
+    "change": -2686025.9385641217,
+    "percent": -0.011919964868850929
+   },
+   {
+    "scenario": "Attrition rates x 0.50",
+    "dbo": 228826535.21909016,
+    "change": 3488124.567964494,
+    "percent": 0.015479493965921737
+   },
+   {
+    "scenario": "Mortality rates x 1.10",
+    "dbo": 225340067.70194498,
+    "change": 1657.0508193075657,
+    "percent": 7.35361013029e-06
+   },
+   {
+    "scenario": "Mortality rates x 0.90",
+    "dbo": 225336701.79418835,
+    "change": -1708.8569373190403,
+    "percent": -7.583513757735398e-06
+   }
+  ],
+  "judgements": [
+   {
+    "scenario": "Special allowance counted in full as wages (literal reading of s.2(88))",
+    "dbo": 319275350.0864743,
+    "change": 93936939.43534863,
+    "percent": 0.4168705156121122
+   },
+   {
+    "scenario": "Wages on the old basis (basic + DA)",
+    "dbo": 186806299.52492285,
+    "change": -38532111.12620282,
+    "percent": -0.17099664018603183
+   },
+   {
+    "scenario": "Ceiling raised to Rs 25 lakh",
+    "dbo": 228106782.15893513,
+    "change": 2768371.50780946,
+    "percent": 0.012285395551562309
+   },
+   {
+    "scenario": "No ceiling",
+    "dbo": 230166006.0828055,
+    "change": 4827595.431679845,
+    "percent": 0.02142375735113373
+   },
+   {
+    "scenario": "Vesting at 4 years 240 days instead of 5 years",
+    "dbo": 225990321.0075634,
+    "change": 651910.3564377427,
+    "percent": 0.002893028110715869
+   },
+   {
+    "scenario": "Capped benefit spread evenly over all service",
+    "dbo": 200525119.4807123,
+    "change": -24813291.170413375,
+    "percent": -0.11011567490297917
+   }
+  ]
+ },
+ "maturity": {
+  "Within 1 year": 17317548.3044805,
+  "1 to 2 years": 20636353.975926775,
+  "2 to 5 years": 52284996.29693329,
+  "5 to 10 years": 104607454.05094025,
+  "Beyond 10 years": 289293671.66705185
+ },
+ "discount_rate_check": {
+  "opening": {
+   "rate": 0.0655,
+   "duration": 9.92627498723601,
+   "bond_yield": 0.06577935699642608,
+   "bond_terms": [
+    5,
+    10
+   ],
+   "ok": true
+  },
+  "closing": {
+   "rate": 0.07,
+   "duration": 9.288233261355188,
+   "bond_yield": 0.0704,
+   "bond_terms": [
+    10
+   ],
+   "ok": true
+  }
+ },
+ "tie_outs": [
+  {
+   "check": "Obligation movement adds to closing",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Member values add to closing obligation",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Fund movement adds to closing",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Ind AS 19 net liability rolls forward",
+   "difference": -1.4901161193847656e-08,
+   "ok": true
+  },
+  {
+   "check": "AS 15 net liability rolls forward",
+   "difference": -2.0954757928848267e-08,
+   "ok": true
+  },
+  {
+   "check": "AS 15 fund movement adds to closing",
+   "difference": 0.0,
+   "ok": true
+  }
+ ],
+ "judgements": [
+  "Special allowance: valued as the Ministry's FAQs say; the literal text of s.2(88) would change the obligation by +41.7%.",
+  "Discount rate 7.00%: compared with a press-reported 10-year bond yield of 7.04%, while the plan's duration is 9.3 years. Confirm against the FBIL curve.",
+  "Attrition, pay growth, disability loading and retirement age are synthetic. Replace them with the employer's experience and policy.",
+  "Vesting at exactly 5 years. Section 54 can treat 240 days' work in the fifth year as a full year.",
+  "Fixed-term contracts are assumed not to be renewed.",
+  "The 2026 Central Rules (8 May 2026) came after the valuation date; the one-year test for fixed-term staff is applied because the Code was in force from 21 November 2025. State rules may differ.",
+  "Surplus: the fund exceeded the obligation at the start of the year, and is treated as fully recoverable. Confirm the asset ceiling (Ind AS 19 para 64, AS 15 para 59(b)) does not bite.",
+  "4 data queries are still open (listed in data_findings.csv)."
+ ]
+}

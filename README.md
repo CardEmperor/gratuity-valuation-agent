@@ -1,0 +1,51 @@
+# Gratuity valuation agent
+
+Checks member data, values an Indian gratuity plan, drafts Ind AS 19 and AS 15 tables, explains the result
+in plain English, and waits for an actuary to sign. All data here is synthetic.
+
+## Run it
+
+```powershell
+python run_agent.py all
+```
+
+This runs the checks, the valuation and the report. To have Claude run it and answer questions, open Claude Code
+in this folder and ask for the `gratuity-valuation` agent. No API key is needed for the Python commands.
+
+| Command | What it does |
+|---|---|
+| `generate` | Remakes the synthetic data (same data every time) |
+| `check` | Lists data problems. Blocking ones stop the valuation |
+| `value` | Values the obligation. Refuses while a blocking problem is open |
+| `report` | Writes the Word report, workbook and explanation |
+| `verify FILE` | Checks that every number in a text comes from the results |
+| `status` | DRAFT, APPROVED, REJECTED, or STALE if anything signed has changed |
+| `signoff` | The actuary's decision, typed at a terminal |
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `config/` | Every assumption and benefit rule, with its source |
+| `data/synthetic/` | Two censuses, exits, fund movements, HR decisions, and the answer key of planted errors |
+| `data/reference/` | IALM 2012-14 mortality rates, ages 18 to 70 |
+| `gratuity/` | The engine: `data_checks`, `valuation`, `movement`, `disclosures`, `explain`, `report`, `signoff`, `synthetic` |
+| `output/` | Report, workbook, explanation, findings, per-member results, `results.json` |
+| `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md) |
+| `references/documents/` | Copies of the laws, standards and tables used. Kept out of Git; the assumptions file links to each source |
+| `tests/` | Code tests: `python -m pytest` |
+| `evals/` | Agent evals. See the [eval report](docs/EVAL_REPORT.md) |
+
+## Using real data
+
+1. Replace the files in `data/synthetic/`, keeping the column names. Member data is personal data: keep it off shared folders.
+2. Replace every value marked `SYNTHETIC` in `config/`.
+3. Run `check`. Record each decision in `data_decisions.csv` with a reason and the name of who decided.
+4. Run `value` and `report`, then have a qualified actuary review and sign.
+
+## Limits
+
+- The sign-off records what is typed. It does not verify identity or membership, and it is not a digital signature.
+- Seasonal and piece-rated workers, working journalists, forfeiture, better-than-statutory terms, transfers and
+  foreign currency are not covered.
+- The checks test consistency. They cannot show that a plausible record is true.

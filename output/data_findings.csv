@@ -1,0 +1,25 @@
+row,emp_id,check,severity,detail,action,field,value,reason,decided_by
+1229,E00046,duplicate_id,BLOCK,Employee ID already appears higher in the file,EXCLUDE,,,Row exported twice,Synthetic HR contact
+170,E00204,bad_dob,BLOCK,Date of birth missing or invalid: '',CORRECT,dob,1997-06-09,Taken from the PF record,Synthetic HR contact
+761,E00900,bad_dob,BLOCK,Date of birth missing or invalid: '1988-02-31',CORRECT,dob,1997-09-25,Impossible date; taken from the PF record,Synthetic HR contact
+922,E01097,bad_doj,BLOCK,Joining date missing or invalid: '',CORRECT,doj,1997-10-27,Taken from the appointment letter,Synthetic HR contact
+59,E00072,joined_after_valuation,BLOCK,Joined 01 Jul 2026,CORRECT,doj,2020-12-09,Typing error,Synthetic HR contact
+469,E00551,joined_under_18,BLOCK,Age at joining 9.0,CORRECT,dob,1988-03-16,Wrong decade keyed,Synthetic HR contact
+746,E00882,bad_employment_type,BLOCK,Unknown type 'PERM?',CORRECT,employment_type,PERMANENT,Permanent employee,Synthetic HR contact
+557,E00650,bad_pay,BLOCK,Unreadable or negative: hra='N.A.',CORRECT,hra,14970,Payroll register,Synthetic HR contact
+429,E00508,zero_basic,BLOCK,Basic pay is zero,CORRECT,basic,19766,Omitted from the payroll extract,Synthetic HR contact
+823,E00979,no_contract_end,BLOCK,Fixed-term with no contract end date,CORRECT,contract_end,2027-04-29,From the contract,Synthetic HR contact
+1080,E01288,contract_ended,BLOCK,Contract ended 31 Jan 2026 but member is still listed,CORRECT,contract_end,2027-05-25,January date was typed in error; end date taken from the contract,Synthetic HR contact
+1230,E09001,possible_duplicate_person,BLOCK,"Same birth date, joining date, gender and basic pay as another ID",EXCLUDE,,,"Same person, old ID",Synthetic HR contact
+469,E00551,dob_changed,BLOCK,"Was 16 Mar 1988 last year, now 07 Dec 1999",,,,,
+863,E01030,dob_changed,BLOCK,"Was 16 Oct 1981 last year, now 16 Oct 1979",CORRECT,dob,1981-10-16,Last year's date is right,Synthetic HR contact
+59,E00072,doj_changed,BLOCK,"Was 09 Dec 2020 last year, now 01 Jul 2026",,,,,
+243,E00289,doj_changed,BLOCK,"Was 22 Oct 1999 last year, now 22 Oct 1998",CORRECT,doj,1999-10-22,Last year's date is right,Synthetic HR contact
+13,E00015,pay_looks_annual,BLOCK,Basic is 12.5 times last year; annual amount in a monthly field?,CORRECT,basic,26739,Annual basic was entered,Synthetic HR contact
+925,E01100,pay_jump,QUERY,Basic up 79% on last year,,,,,
+218,E00257,pay_drop,QUERY,Basic down 14% on last year,,,,,
+441,E00520,missing_last_year,QUERY,Joined 28 Jun 2020 but was not in last year's census,,,,,
+1230,E09001,missing_last_year,QUERY,Joined 15 Jan 2016 but was not in last year's census,,,,,
+1231,E00987,left_but_listed,BLOCK,Also appears in the exits list,EXCLUDE,,,Has left; see the exits list,Synthetic HR contact
+0,E00396,unexplained_leaver,BLOCK,"In last year's census, but in neither this year's census nor the exits list",ACCEPT,,,Resigned 14 Jul 2025 with under 5 years' service; no gratuity due,Synthetic HR contact
+110,E01148,payment_differs,QUERY,"Paid Rs 50,000; the rules give Rs 18,214",,,,,

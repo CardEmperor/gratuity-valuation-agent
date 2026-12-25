@@ -1,0 +1,59 @@
+# Every number the valuation depends on lives here or in plan_rules.yaml.
+# "basis: SYNTHETIC" marks a value invented for this demonstration: replace it with
+# the employer's own figure (and evidence) before any real use.
+
+entity: "Sample Engineering Ltd (fictional)"
+currency: INR
+
+dates:
+  opening: 2025-03-31
+  amendment: 2025-11-21      # Code on Social Security 2020 in force: S.O. 5319(E)
+  closing: 2026-03-31
+
+mortality_table: data/reference/ialm_2012_14_ult.csv   # IAI, IALM (2012-14) Ult.
+
+# One set per measurement date. Ind AS 19 para 122A asks for updated assumptions
+# after a plan amendment, so 21 Nov 2025 has its own set.
+sets:
+  opening:
+    discount_rate: 0.0655
+    salary_growth: 0.070
+    attrition: {under_30: 0.12, age_30_to_44: 0.07, age_45_plus: 0.03}
+    mortality_multiplier: 1.0
+    disability_loading: 0.05
+  amendment:
+    discount_rate: 0.0650
+    salary_growth: 0.070
+    attrition: {under_30: 0.12, age_30_to_44: 0.07, age_45_plus: 0.03}
+    mortality_multiplier: 1.0
+    disability_loading: 0.05
+  closing:
+    discount_rate: 0.0700
+    salary_growth: 0.075
+    attrition: {under_30: 0.14, age_30_to_44: 0.08, age_45_plus: 0.03}
+    mortality_multiplier: 1.0
+    disability_loading: 0.05
+
+# Evidence for the discount rate: G-sec yields reported near each date. The agent warns when
+# the chosen rate is more than `discount_rate_tolerance` from the yield at the plan's duration.
+gsec_yields:
+  opening:   {5: 0.0644, 10: 0.0658}
+  amendment: {10: 0.0653}
+  closing:   {10: 0.0704}
+discount_rate_tolerance: 0.0025
+
+as15_expected_return_on_assets: 0.0700      # basis: SYNTHETIC
+expected_contribution_next_year: 20000000   # basis: SYNTHETIC
+
+sensitivities:
+  discount_rate: 0.01
+  salary_growth: 0.01
+  attrition_relative: 0.50
+  mortality_relative: 0.10
+
+sources:
+  discount_rate: "Ind AS 19 para 83 / AS 15 para 78: government bond yields. 10-year G-sec 6.58% on 28 Mar 2025 (Informist, Crisil), 6.53% on 21 Nov 2025 (Business Recorder), 7.04% on 31 Mar 2026 (ICRA). Press-reported, not the FBIL curve: the actuary should replace them."
+  salary_growth: "basis: SYNTHETIC. Must reflect inflation, seniority, promotion and market supply and demand (AS 15 para 120(l))."
+  attrition: "basis: SYNTHETIC. Should come from the employer's own exit experience."
+  mortality: "IALM (2012-14) Ult., Institute of Actuaries of India. Male assured lives, applied to all members."
+  disability_loading: "basis: SYNTHETIC. 5% of the mortality rate added for disablement."

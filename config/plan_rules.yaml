@@ -1,0 +1,27 @@
+# Benefit rules before and after 21 November 2025, with the provision each one comes from.
+
+retirement_age: 60            # basis: SYNTHETIC. Use the employer's service rules.
+
+act_1972:                     # Payment of Gratuity Act, 1972 (exits before 21 Nov 2025)
+  wage_basis: basic_plus_da   # s.2(s): emoluments incl. DA, excl. HRA, bonus and other allowances
+  days_per_year: 15           # s.4(2)
+  month_divisor: 26           # s.4(2) Explanation
+  ceiling: 2000000            # s.4(3), notified 29 Mar 2018
+  vesting_years: 5            # s.4(1)
+  fixed_term_vesting_years: 5 # no separate rule for fixed-term staff
+  death_pro_rata: false
+
+code_2020:                    # Code on Social Security, 2020 (exits on or after 21 Nov 2025)
+  wage_basis: code_faq        # s.2(88) as the Ministry's FAQs apply it. Alternative: code_text
+  days_per_year: 15           # s.53(2)
+  month_divisor: 26           # s.53 Explanation 3
+  ceiling: 2000000            # s.53(3); FAQs 71 and 129: "currently 20 lakhs"
+  vesting_years: 5            # s.53(1)
+  fixed_term_vesting_years: 1 # Social Security (Central) Rules 2026, rule 33(1)(a); FAQs 76, 99
+  death_pro_rata: true        # s.53(2) third proviso
+  # Part-years over six months count as a full year (s.53(2)), for fixed-term staff too (rule 33).
+
+# How benefit is attributed to past service once the ceiling bites (Ind AS 19 paras 70-73):
+#   formula  - accrue at the plan formula until the ceiling is reached, then stop
+#   prorata  - spread the capped benefit evenly over all service to exit
+ceiling_attribution: formula
