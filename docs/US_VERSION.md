@@ -1,5 +1,8 @@
 # Can this be built for the United States?
 
+**Built.** See [us_pension](../us_pension/README.md): one plan with final-pay and cash balance members, ASC 715, section 430
+funding and PBGC premiums. The note below is the original scoping comparison.
+
 Yes, but not as a gratuity valuation: US law has no equivalent payment. The closest match is a **defined benefit pension
 or cash balance plan**. Retiree medical and some severance plans would need their own benefit rules.
 

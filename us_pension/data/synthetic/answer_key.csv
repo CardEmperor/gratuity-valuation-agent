@@ -1,0 +1,17 @@
+emp_id,check,severity
+M00453,bad_dob,BLOCK
+M00480,pay_out_by_ten,BLOCK
+M00480,account_does_not_roll,BLOCK
+M00529,account_does_not_roll,BLOCK
+M00570,bad_sex,BLOCK
+M00034,missing_pay_history,BLOCK
+M00075,wrong_benefit_group,BLOCK
+M00075,bad_account,BLOCK
+M00110,hire_date_changed,BLOCK
+M01083,missing_benefit,BLOCK
+M01328,benefit_changed,BLOCK
+M01342,missing_beneficiary,BLOCK
+M00653,duplicate_id,BLOCK
+M00543,left_but_listed,BLOCK
+M00543,account_does_not_roll,BLOCK
+M00487,lump_sum_differs,QUERY

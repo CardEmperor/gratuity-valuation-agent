@@ -1,6 +1,6 @@
 __pycache__/
 .pytest_cache/
 references/documents/
-output/signoff.json
+**/output/signoff.json
 .claude/settings.local.json
 ~$*

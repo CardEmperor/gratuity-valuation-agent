@@ -16,10 +16,10 @@ TYPES = {"PERMANENT", "FIXED_TERM"}
 ACTIONS = {"CORRECT", "ACCEPT", "EXCLUDE"}
 
 
-def read_census(path):
+def read_census(path, columns=COLUMNS):
     """Read as text so that bad values survive to be reported. `row` is the row in the file."""
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    missing = [c for c in COLUMNS if c not in df]
+    missing = [c for c in columns if c not in df]
     if missing:
         raise ValueError(f"{path}: missing columns {missing}")
     df.insert(0, "row", np.arange(2, len(df) + 2))
@@ -115,7 +115,7 @@ def check_exits(exits, rules_before, rules_after, change_date):
                          for i in e.index[off]], columns=["row", "emp_id", "check", "severity", "detail"])
 
 
-def apply_decisions(raw, decisions):
+def apply_decisions(raw, decisions, columns=COLUMNS):
     """Apply recorded corrections and exclusions to a census."""
     out, problems = raw.set_index("row"), []
     for d in decisions.itertuples():
@@ -129,7 +129,7 @@ def apply_decisions(raw, decisions):
             problems.append(f"{d.emp_id}/{d.check}: row {row} does not hold this employee")
         elif d.action == "EXCLUDE":
             out = out.drop(index=row, errors="ignore")
-        elif d.field not in COLUMNS:
+        elif d.field not in columns:
             problems.append(f"{d.emp_id}/{d.check}: unknown field '{d.field}'")
         elif row in out.index:
             out.at[row, d.field] = d.value

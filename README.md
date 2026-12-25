@@ -22,6 +22,8 @@ in this folder and ask for the `gratuity-valuation` agent. No API key is needed 
 | `status` | DRAFT, APPROVED, REJECTED, or STALE if anything signed has changed |
 | `signoff` | The actuary's decision, typed at a terminal |
 
+The US pension version (ASC 715, minimum funding, PBGC premiums) is in [us_pension](us_pension/README.md).
+
 ## Where things are
 
 | Folder | Contents |

@@ -1,0 +1,17 @@
+row,emp_id,check,severity,detail,action,field,value,reason,decided_by
+1891,M00653,duplicate_id,BLOCK,Member ID already appears higher in the file,EXCLUDE,,,Same person loaded twice,"R. Alvarez, HR (fictional)"
+562,M00570,bad_sex,BLOCK,Sex is ''; it selects the mortality table,CORRECT,sex,F,HR record,"R. Alvarez, HR (fictional)"
+452,M00453,bad_dob,BLOCK,Birth date missing or invalid: '1985-02-30',CORRECT,dob,1970-02-02,Birth certificate on file,"R. Alvarez, HR (fictional)"
+76,M00075,wrong_benefit_group,BLOCK,Hired 11 Aug 2009 but recorded as CASH_BALANCE,CORRECT,group,PENSION,Hired before the 2012 cutoff,"R. Alvarez, HR (fictional)"
+35,M00034,missing_pay_history,BLOCK,Final average pay needs five years of pay,CORRECT,pay_prior2,49859.0,Form W-2 for the year,"R. Alvarez, HR (fictional)"
+76,M00075,bad_account,BLOCK,Account is '',CORRECT,group,PENSION,Hired before the 2012 cutoff,"R. Alvarez, HR (fictional)"
+1035,M01083,missing_benefit,BLOCK,Annual benefit is '',CORRECT,benefit,13746.0,Benefit statement at termination,"R. Alvarez, HR (fictional)"
+1291,M01342,missing_beneficiary,BLOCK,Joint pension without a beneficiary birth date,CORRECT,bene_dob,1961-07-08,Election form,"R. Alvarez, HR (fictional)"
+111,M00110,hire_date_changed,BLOCK,"Was 21 Mar 2011 last year, now 21 Mar 2007",CORRECT,hire_date,2011-03-21,Offer letter,"R. Alvarez, HR (fictional)"
+477,M00480,pay_out_by_ten,BLOCK,Pay is 10.4 times last year,CORRECT,pay,50026.0,Extra zero; payroll register checked,"R. Alvarez, HR (fictional)"
+477,M00480,account_does_not_roll,BLOCK,"Account is $12,558; last year plus interest and pay credits gives $27,557",CORRECT,pay,50026.0,Extra zero; payroll register checked,"R. Alvarez, HR (fictional)"
+522,M00529,account_does_not_roll,BLOCK,"Account is $17,472; last year plus interest and pay credits gives $24,266",CORRECT,account,24266.28,Record-keeper statement,"R. Alvarez, HR (fictional)"
+1892,M00543,account_does_not_roll,BLOCK,"Account is $35,085; last year plus interest and pay credits gives $40,723",EXCLUDE,,,Lump sum paid in 2025; trustee confirmed,"R. Alvarez, HR (fictional)"
+1277,M01328,benefit_changed,BLOCK,"Annual benefit was $4,420, now $5,525; the plan has no increases",CORRECT,benefit,4420.0,No increase was granted; trustee payment file,"R. Alvarez, HR (fictional)"
+1892,M00543,left_but_listed,BLOCK,Events file says LUMP_SUM,EXCLUDE,,,Lump sum paid in 2025; trustee confirmed,"R. Alvarez, HR (fictional)"
+40,M00487,lump_sum_differs,QUERY,"Paid $50,423; the account was $47,569",,,,,

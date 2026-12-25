@@ -1,0 +1,430 @@
+{
+ "entity": "Example Manufacturing Co. (fictional)",
+ "plan_name": "Example Manufacturing Co. Retirement Plan",
+ "closing_date": "2025-12-31",
+ "opening_date": "2024-12-31",
+ "closing_date_text": "December 31, 2025",
+ "data": {
+  "rows_received": 1891,
+  "blocking": 15,
+  "queries": 1,
+  "queries_open": 1,
+  "corrected": 12,
+  "excluded": 3,
+  "accepted": 0
+ },
+ "groups": [
+  {
+   "status": "ACTIVE",
+   "group": "CASH_BALANCE",
+   "members": 669,
+   "pbo": 14695599.566673934,
+   "abo": 14695599.566673934
+  },
+  {
+   "status": "ACTIVE",
+   "group": "PENSION",
+   "members": 396,
+   "pbo": 79780232.83839183,
+   "abo": 62593906.19564353
+  },
+  {
+   "status": "DEFERRED",
+   "group": "PENSION",
+   "members": 221,
+   "pbo": 10242698.305449912,
+   "abo": 10242698.305449912
+  },
+  {
+   "status": "RETIRED",
+   "group": "PENSION",
+   "members": 531,
+   "pbo": 76216193.49565747,
+   "abo": 76216193.49565747
+  },
+  {
+   "status": "SURVIVOR",
+   "group": "PENSION",
+   "members": 72,
+   "pbo": 4853481.810542125,
+   "abo": 4853481.810542125
+  }
+ ],
+ "config": {
+  "entity": "Example Manufacturing Co. (fictional)",
+  "plan_name": "Example Manufacturing Co. Retirement Plan",
+  "dates": {
+   "opening": "2024-12-31",
+   "closing": "2025-12-31",
+   "funding_valuation": "2026-01-01"
+  },
+  "plan": {
+   "normal_retirement_age": 65,
+   "pension": {
+    "hired_before": "2012-01-01",
+    "accrual_rate": 0.0125,
+    "averaging_years": 5,
+    "service_cap": 35,
+    "vesting_years": 5,
+    "early_retirement_age": 55,
+    "early_retirement_service": 10,
+    "early_reduction_per_year": 0.05,
+    "joint_survivor_factor": 0.9,
+    "survivor_share": 0.5
+   },
+   "cash_balance": {
+    "pay_credits": {
+     "under_10_years": 0.05,
+     "from_10_years": 0.065
+    },
+    "interest_credit": 0.045,
+    "vesting_years": 3
+   }
+  },
+  "limits": {
+   "compensation": {
+    "2020": 285000,
+    "2021": 290000,
+    "2022": 305000,
+    "2023": 330000,
+    "2024": 345000,
+    "2025": 350000,
+    "2026": 360000
+   },
+   "annual_benefit_2026": 290000
+  },
+  "assumptions": {
+   "salary_growth": 0.035,
+   "limit_growth": 0.025,
+   "expected_return": {
+    "opening": 0.065,
+    "closing": 0.065
+   },
+   "turnover": {
+    "under_30": 0.13,
+    "age_30_to_39": 0.08,
+    "age_40_plus": 0.045
+   },
+   "retirement": {
+    "55": 0.05,
+    "56": 0.05,
+    "57": 0.05,
+    "58": 0.05,
+    "59": 0.05,
+    "60": 0.08,
+    "61": 0.1,
+    "62": 0.25,
+    "63": 0.18,
+    "64": 0.2
+   },
+   "married": 0.75,
+   "spouse_age_gap": 2,
+   "mortality_multiplier": 1.0
+  },
+  "funding": {
+   "segment_rates": [
+    0.0475,
+    0.0525,
+    0.0574
+   ],
+   "segment_rates_unadjusted": [
+    0.0457,
+    0.0526,
+    0.0574
+   ],
+   "expected_expenses": 900000,
+   "prefunding_balance": 1000000,
+   "prior_installments": {
+    "2024": 420000,
+    "2025": 260000
+   },
+   "amortization_years": 15,
+   "prior_year_minimum": 7600000,
+   "prior_year_shortfall": true,
+   "prior_year_funded_percentage": 0.93
+  },
+  "pbgc": {
+   "flat_rate": 111,
+   "variable_rate_per_1000": 52,
+   "variable_cap": 751,
+   "segment_rates": [
+    0.0403,
+    0.0517,
+    0.0611
+   ]
+  },
+  "accounting": {
+   "opening_net_loss": 27500000,
+   "opening_prior_service_cost": 1800000,
+   "prior_service_amortization": 300000,
+   "corridor": 0.1
+  },
+  "assets": {
+   "opening": 150000000,
+   "actual_return": 13400000,
+   "contributions": {
+    "2025-04-15": 1900000,
+    "2025-07-15": 1900000,
+    "2025-10-15": 1900000,
+    "2025-12-15": 1900000
+   },
+   "target_allocation": {
+    "US equity funds": 0.3,
+    "International equity funds": 0.12,
+    "Investment-grade bonds": 0.48,
+    "Real estate funds": 0.07,
+    "Cash": 0.03
+   },
+   "closing_mix": {
+    "US equity funds": 0.315,
+    "International equity funds": 0.118,
+    "Investment-grade bonds": 0.467,
+    "Real estate funds": 0.072,
+    "Cash": 0.028
+   },
+   "fair_value_level": {
+    "US equity funds": "Level 1",
+    "International equity funds": "Level 1",
+    "Investment-grade bonds": "Level 2",
+    "Real estate funds": "NAV (not levelled)",
+    "Cash": "Level 1"
+   }
+  },
+  "sources": {
+   "discount curve": "US Treasury High Quality Market (HQM) corporate bond spot rates, end of December 2024 and 2025",
+   "accounting mortality": "SOA Pri-2012 total dataset, amount-weighted, projected by age and year with Scale MP-2021",
+   "funding mortality": "IRS generational tables, Treas. Reg. 1.430(h)(3)-1, with the IRS 2024 adjusted Scale MP-2021",
+   "funding rates": "IRS pension plan funding segment rates, January 2026 (4.75%, 5.25%, 5.74%)",
+   "PBGC rates": "PBGC 2026 premium instructions; IRS December 2025 spot segment rates (4.03%, 5.17%, 6.11%)",
+   "limits": "IRS Notice 2025-67 and earlier annual notices",
+   "synthetic": "Pay growth, turnover, retirement, marriage, expected return, assets and opening balances are invented"
+  }
+ },
+ "asc_715": {
+  "opening": {
+   "pbo": 179755148.19801444,
+   "abo": 161784587.74982038,
+   "service_cost_next_year": 5152007.1100474,
+   "discount_rate": 0.05717619751631554,
+   "duration": 13.548143017897923,
+   "average_remaining_service": 10.029950439910571,
+   "members": 1880
+  },
+  "closing": {
+   "pbo": 185788206.0167153,
+   "abo": 168601879.373967,
+   "service_cost_next_year": 5110737.131761253,
+   "discount_rate": 0.056797367419330086,
+   "duration": 13.068205661022052,
+   "average_remaining_service": 9.94934676238547,
+   "members": 1889
+  },
+  "pbo": {
+   "opening": 179755148.19801444,
+   "service_cost": 5152007.1100474,
+   "interest_cost": 10298032.460198967,
+   "loss_experience": -629348.5987108946,
+   "loss_discount_rate": 940936.4171653688,
+   "benefits_paid": 9728569.57,
+   "closing": 185788206.0167153
+  },
+  "assets": {
+   "opening": 150000000,
+   "actual_return": 13400000,
+   "contributions": 7600000,
+   "benefits_paid": 9728569.57,
+   "closing": 161271430.43
+  },
+  "pension_cost": {
+   "service_cost": 5152007.1100474,
+   "interest_cost": 10298032.460198967,
+   "expected_return": -9610443.40678322,
+   "prior_service_amortization": 300000,
+   "net_loss_amortization": 949604.4110347045,
+   "other_components": 1937193.4644504515,
+   "total": 7089200.574497852
+  },
+  "oci": {
+   "net_loss_arising": -3477968.7747623064,
+   "net_loss_amortization": -949604.4110347045,
+   "prior_service_amortization": -300000,
+   "total": -4727573.185797011
+  },
+  "aoci": {
+   "opening_net_loss": 27500000,
+   "opening_prior_service_cost": 1800000,
+   "closing_net_loss": 23072426.81420299,
+   "closing_prior_service_cost": 1500000,
+   "closing_total": 24572426.81420299
+  },
+  "corridor": {
+   "edge": 17975514.819801446,
+   "excess": 9524485.180198554,
+   "years": 10.029950439910571
+  },
+  "funded_status": {
+   "pbo": 185788206.0167153,
+   "assets": 161271430.43,
+   "shortfall": 24516775.58671528,
+   "current_liability": 0,
+   "noncurrent_liability": 24516775.58671528,
+   "percent": 0.8680391177009938,
+   "opening_shortfall": 29755148.19801444
+  },
+  "expected_payments": {
+   "2026": 9763880.89077386,
+   "2027": 10128650.98240557,
+   "2028": 10875224.970637053,
+   "2029": 11336449.813270405,
+   "2030": 11490892.341713594,
+   "2031-2035": 63083044.85767403
+  },
+  "asset_classes": {
+   "US equity funds": 50800500.58545,
+   "International equity funds": 19030028.79074,
+   "Investment-grade bonds": 75313758.01081,
+   "Real estate funds": 11611542.99096,
+   "Cash": 4515600.05204
+  },
+  "next_year_cost": {
+   "service_cost": 5110737.131761253,
+   "interest_cost": 10571255.542392477,
+   "prior_service_amortization": 300000,
+   "net_loss_amortization": 451648.36645557504,
+   "expected_return": -10340254.19806694,
+   "total": 6093386.842542365
+  },
+  "settlement": {
+   "lump_sums": 1168684.96,
+   "threshold": 15450039.570246367,
+   "triggered": false
+  },
+  "contribution_weight": 0.35753424657534244,
+  "expected_contributions": 7527513.399291241
+ },
+ "funding": {
+  "funding_target": 169462192.95585543,
+  "target_normal_cost": 7460771.282463074,
+  "assets": 161271430.43,
+  "funding_balance": 1000000,
+  "shortfall": 9190762.525855422,
+  "prior_bases_value": 6784616.3662852375,
+  "new_base": 2406146.1595701845,
+  "new_installment": 223132.49452719378,
+  "prior_installments": 680000.0,
+  "amortization_charge": 903132.4945271937,
+  "minimum": 8363903.776990267,
+  "funded_percentage": 0.9457651151236454,
+  "effective_rate": 0.054715024201839414,
+  "expenses": 900000,
+  "quarterly": 1881878.3498228102,
+  "at_risk": false,
+  "restriction": "No restriction on lump sums or accruals (80% or more)",
+  "target_without_corridor": 169556996.47331348
+ },
+ "pbgc": {
+  "participants": 1889,
+  "flat": 209679,
+  "vested_liability": 166791393.44474342,
+  "assets": 161271430.43,
+  "unfunded_vested": 5520000,
+  "variable_before_cap": 287040.0,
+  "cap": 1418639,
+  "variable": 287040.0,
+  "cap_applies": false,
+  "total": 496719.0
+ },
+ "sensitivities": [
+  {
+   "scenario": "Discount rate up 0.5 points",
+   "pbo": 174263160.23443347,
+   "change": -11525045.782281816,
+   "percent": -0.062033247585397966
+  },
+  {
+   "scenario": "Discount rate down 0.5 points",
+   "pbo": 198599203.4651875,
+   "change": 12810997.448472202,
+   "percent": 0.06895484768995286
+  },
+  {
+   "scenario": "Pay growth up 0.5 points",
+   "pbo": 188086532.78921652,
+   "change": 2298326.7725012302,
+   "percent": 0.012370681765959013
+  },
+  {
+   "scenario": "Pay growth down 0.5 points",
+   "pbo": 183607197.39799398,
+   "change": -2181008.6187213063,
+   "percent": -0.011739219972472736
+  },
+  {
+   "scenario": "Death rates 10% lower",
+   "pbo": 189899870.35044754,
+   "change": 4111664.3337322474,
+   "percent": 0.022130922203760894
+  },
+  {
+   "scenario": "Early retirement 25% more common",
+   "pbo": 185430418.20377237,
+   "change": -357787.8129429221,
+   "percent": -0.0019257832378807294
+  },
+  {
+   "scenario": "Turnover 25% higher",
+   "pbo": 185004019.81187242,
+   "change": -784186.2048428655,
+   "percent": -0.004220861063550574
+  }
+ ],
+ "tie_outs": [
+  {
+   "check": "PBO movement reaches the closing PBO",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Asset movement reaches the closing assets",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Member results add up to the PBO",
+   "difference": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Shortfall change equals cost plus OCI less contributions",
+   "difference": -3.725290298461914e-09,
+   "ok": true
+  },
+  {
+   "check": "AOCI movement equals OCI",
+   "difference": 9.313225746154785e-10,
+   "ok": true
+  },
+  {
+   "check": "Asset classes add up to plan assets",
+   "difference": 2.9802322387695312e-08,
+   "ok": true
+  },
+  {
+   "check": "Member results add up to the funding target",
+   "difference": 0.0,
+   "ok": true
+  }
+ ],
+ "judgements": [
+  "Discount rate 5.68%: the single rate equal to discounting on the Treasury HQM curve at year end. Confirm that the HQM universe suits this plan, or use a bond model or another high-quality curve.",
+  "Pay growth, turnover, retirement, marriage and expected return are synthetic. Replace them with an experience study and the plan's own investment policy.",
+  "Mortality: Pri-2012 with Scale MP-2021, both published by the SOA. Consider collar, benefit size and plan experience.",
+  "Cash balance members are valued by the traditional unit credit method, because the 4.5% interest credit is fixed. A market-based credit would need this reviewed.",
+  "Funding uses the January 2026 segment rates, the default month. Without the legal corridor the funding target would be $169,556,996 instead of $169,462,193.",
+  "Assets are at market value for both accounting and funding. Smoothing is allowed but not used.",
+  "Settlement test: lump sums of $1,168,685 against service plus interest cost of $15,450,040. No settlement charge arises.",
+  "Members leaving before 55 are assumed to start their pension at 65. Disability and small lump-sum cash-outs are not modelled.",
+  "Discrimination and top-heavy tests, 417(e) lump sums, PBGC 4010 reporting and tax deduction limits are outside this engine.",
+  "1 data query is still open (listed in data_findings.csv)."
+ ]
+}
