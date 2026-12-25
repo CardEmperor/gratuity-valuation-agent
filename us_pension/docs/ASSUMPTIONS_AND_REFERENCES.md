@@ -49,6 +49,10 @@ Measurement dates: December 31, 2024 and 2025. Funding valuation and PBGC premiu
 - **Interest cost** uses the single equivalent rate, not the spot-rate method.
 - **Net loss** outside a corridor of 10% of the larger of PBO and assets is spread over average remaining service. Market value is the
   market-related value.
+- **Funded percentage and funding shortfall:** plan assets are reduced by the prefunding balance first (IRC 430(f)(4)(B)). The accounting
+  figures do not deduct it.
+- **Assumption changes:** any assumption can differ between the two year ends. Last year's figures keep last year's assumptions, and the
+  effect of a change is a separate actuarial gain or loss.
 - **Minimum contribution:** target normal cost plus 15-year instalments of the shortfall (IRC 430(a)-(c)). Quarterly payments are 25% of the
   smaller of 90% of this year's minimum and 100% of last year's (IRC 430(j)(3)).
 - **PBGC 2026:** $111 a participant, plus $52 per $1,000 of unfunded vested benefits, capped at $751 a participant.

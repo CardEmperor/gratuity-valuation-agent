@@ -11,6 +11,8 @@ from openpyxl.utils import get_column_letter
 
 from gratuity.report import BANNER
 
+from .engine import on_date
+
 
 def k(x):
     v = round(x / 1e3) + 0
@@ -25,7 +27,7 @@ def tables(r):
     y0, y1 = "Dec 31, 2024", "Dec 31, 2025"
     pct = lambda x: f"{x:.2%}"
     th = "$ thousands"
-    icr, g = pct(cfg["plan"]["cash_balance"]["interest_credit"]), pct(A["salary_growth"])
+    icr, g = pct(cfg["plan"]["cash_balance"]["interest_credit"]), [pct(on_date(cfg, r[d])["salary_growth"]) for d in ("opening_date", "closing_date")]
     ret = {key: pct(v) for key, v in A["expected_return"].items()}
     names = {"PENSION": "final-pay pension", "CASH_BALANCE": "cash balance"}
     mix, lvl, tgt = a["asset_classes"], cfg["assets"]["fair_value_level"], cfg["assets"]["target_allocation"]
@@ -35,14 +37,15 @@ def tables(r):
                     [(f"{g_['status'].capitalize()}, {names[g_['group']]}", f"{g_['members']:,}", g_["pbo"], g_["abo"]) for g_ in r["groups"]]
                     + [("Total", f"{c1['members']:,}", p["closing"], c1["abo"])]),
         "assume_obligation": ("Assumptions used for the obligation", "ASC 715-20-50-1(k)", ("Weighted average", y1, y0), [
-            ("Discount rate", pct(c1["discount_rate"]), pct(o1["discount_rate"])), ("Rate of pay increase (pension members)", g, g),
+            ("Discount rate", pct(c1["discount_rate"]), pct(o1["discount_rate"])), ("Rate of pay increase (pension members)", g[1], g[0]),
             ("Cash balance interest crediting rate", icr, icr)]),
         "assume_cost": ("Assumptions used for the cost", "ASC 715-20-50-1(k)", ("Weighted average", "2025", "2026 estimate"), [
             ("Discount rate", pct(o1["discount_rate"]), pct(c1["discount_rate"])), ("Expected return on plan assets", ret["opening"], ret["closing"]),
-            ("Rate of pay increase (pension members)", g, g), ("Cash balance interest crediting rate", icr, icr)]),
+            ("Rate of pay increase (pension members)", *g), ("Cash balance interest crediting rate", icr, icr)]),
         "pbo": ("Change in the projected benefit obligation", "ASC 715-20-50-1", ("Item", th), [
             (f"Opening, {y0}", p["opening"]), ("Service cost", p["service_cost"]), ("Interest cost", p["interest_cost"]),
             ("Actuarial loss/(gain): experience", p["loss_experience"]), ("Actuarial loss/(gain): discount rate", p["loss_discount_rate"]),
+            *([("Actuarial loss/(gain): other assumptions", p["loss_assumptions"])] if abs(p["loss_assumptions"]) >= 1 else []),
             ("Benefits paid", -p["benefits_paid"]), (f"Closing, {y1}", p["closing"])]),
         "assets": ("Change in plan assets", "ASC 715-20-50-1", ("Item", th), [
             (f"Opening fair value, {y0}", s["opening"]), ("Actual return, net of expenses", s["actual_return"]),
@@ -155,7 +158,8 @@ def write_word(path, r, text, sign):
     p = a["pbo"]
     way = lambda x: f"{'raised' if x > 0 else 'lowered'} the PBO by ${k(abs(x))} thousand"
     doc.add_paragraph(f"Significant gains and losses (ASC 715-20-50-1(r)): the change in the discount rate {way(p['loss_discount_rate'])}, and member "
-                      f"experience {way(p['loss_experience'])}.")
+                      f"experience {way(p['loss_experience'])}."
+                      + (f" Changes to the other assumptions {way(p['loss_assumptions'])}." if abs(p["loss_assumptions"]) >= 1 else ""))
     doc.add_paragraph("Tables show one year of results. A public company's filing also needs comparative years, its investment policy and strategy, the basis for the "
                       "expected return, and a description of how each asset class is valued.")
     table("sensitivity")

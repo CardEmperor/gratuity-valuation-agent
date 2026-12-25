@@ -123,10 +123,11 @@ def cmd_value(_):
                  "Run `python run_agent.py check`.")
     d = cfg["dates"]
     o, c = checks.typed(opening), checks.typed(fixed)
-    mult = cfg["assumptions"]["mortality_multiplier"]
+    mult0, mult = (engine.on_date(cfg, d[k])["mortality_multiplier"] for k in ("opening", "closing"))
     mort, irs = engine.Mortality("accounting", mult), engine.Mortality("funding")
+    mort0 = mort if mult0 == mult else engine.Mortality("accounting", mult0)
     log("Valuing both year ends on the HQM curve ...")
-    a, flows = accounting.year(o, c, payments.amount.sum(), events.loc[events.event == "LUMP_SUM", "amount"].sum(), cfg, mort)
+    a, flows = accounting.year(o, c, payments.amount.sum(), events.loc[events.event == "LUMP_SUM", "amount"].sum(), cfg, mort, mort0)
     log("Funding, PBGC premiums and sensitivities ...")
     f, b = funding.funding(c, a["assets"]["closing"], cfg, irs)
     contributions = 4 * f["quarterly"]

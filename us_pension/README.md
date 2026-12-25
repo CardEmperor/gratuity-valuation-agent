@@ -22,6 +22,7 @@ Run it from this folder. The commands are the same as in the [gratuity version](
 | Sign-off | `../gratuity/signoff.py` (shared) |
 | Official curve and mortality tables | `data/reference/` |
 | Tests | `python -m pytest tests` |
+| Agent evals | See the [eval report](docs/EVAL_REPORT.md) |
 
 [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md) lists every rule, rate and source, and what was not verified.
 

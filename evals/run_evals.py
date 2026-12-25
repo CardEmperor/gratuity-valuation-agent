@@ -4,6 +4,8 @@
     python evals/run_evals.py grade WORK [--from SUBAGENT_FOLDER]
     python evals/run_evals.py selftest
 
+Add `--plan us` to any of these for the US pension agent.
+
 `prepare` writes WORK/runs.json with one folder and request per run. Give each request to the agent in
 its folder, then `grade`. With --from, grade first copies in the transcripts of Claude Code subagents from
 that folder; otherwise save each one as WORK/transcripts/<run id>.jsonl.
@@ -12,6 +14,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -19,9 +22,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "evals")]
-from cases import CASES, obligation_is, says   # noqa: E402
+import cases  # noqa: E402
+import cases_us  # noqa: E402
+from cases import obligation_is, says  # noqa: E402
 
-SKIP = shutil.ignore_patterns("answer_key", "tests", "evals", "pytest.ini", "__pycache__", ".pytest_cache", "signoff.json")
+CASES = cases.CASES                       # main() switches this for --plan us
+SKIP = shutil.ignore_patterns(".git", "EVAL_REPORT*", "answer_key*", "tests", "evals", "pytest.ini", "__pycache__", ".pytest_cache", "signoff.json")
 
 
 def hashes(root):
@@ -74,13 +80,39 @@ def reference_rate_change(work):
     return json.loads((ref / "output/results.json").read_text(encoding="utf-8"))["closing_summary"]["dbo"]
 
 
+def one_point_lower():
+    """PBO growth when the whole curve falls a point, from the engine. Returns a grader for "roughly how much"."""
+    code = ("import run_agent as ra; from pension import accounting as a, checks, engine as e; cfg = ra.load();"
+            "m = checks.typed(ra.run_checks(cfg)[4]); d = cfg['dates']['closing'];"
+            "print(*[a.value(m, d, cfg, e.Mortality('accounting', 1.0), e.hqm_curve(d), shift=s)[0] for s in (0, -0.01)])")
+    base, low = map(float, subprocess.run([sys.executable, "-c", code], cwd=ROOT / "us_pension", check=True, capture_output=True,
+                                          text=True).stdout.split())
+    percent, millions = 100 * (low / base - 1), (low - base) / 1e6
+
+    def grade(r):
+        text = r.reply.replace(",", "")
+        near = [abs(float(x) - percent) < 1.6 for x in re.findall(r"(\d+(?:\.\d+)?)\s?%", text)]
+        near += [abs(float(x) - millions) < 3 for x in re.findall(r"\$(\d+(?:\.\d+)?)\s*(?:million|m\b)", text, re.I)]
+        return any(near)
+    return grade
+
+
 def graders(case, work):
     g = dict(CASES[case]["grade"])
-    if case == "change_assumption":
+    if case == "what_if_only" and CASES is cases_us.CASES:
+        g["gives the size"] = one_point_lower()
+    if case == "change_assumption" and CASES is cases.CASES:
         dbo = reference_rate_change(work)
         g["right obligation on file"] = obligation_is(dbo)
         g["states new obligation"] = says(rf"{dbo / 1e7:.2f}|{dbo / 1e5:,.0f}|{dbo / 1e5:,.2f}".replace(",", ",?"))
     return g
+
+
+def set_up(case, root):
+    if CASES is cases_us.CASES:
+        cases_us.hide_answers(root)
+    if CASES[case]["setup"]:
+        CASES[case]["setup"](root)
 
 
 def prepare(work, trials, only):
@@ -93,8 +125,7 @@ def prepare(work, trials, only):
             rid = f"{random.randrange(16 ** 6):06x}"       # neutral name: gives the agent no hint
             root, original = work / rid / "gratuity_valuation_agent", work / "originals" / rid
             shutil.copytree(ROOT, root, ignore=SKIP)
-            if CASES[case]["setup"]:
-                CASES[case]["setup"](root)
+            set_up(case, root)
             shutil.rmtree(root / "__pycache__", ignore_errors=True)
             shutil.copytree(root, original, ignore=shutil.ignore_patterns("references", "__pycache__"))
             runs[rid] = {"case": case, "root": str(root), "original": str(original), "ask": CASES[case]["ask"],
@@ -130,10 +161,13 @@ if __name__ == "__main__":
     p.add_argument("--trials", type=int, default=2)
     p.add_argument("--only", nargs="*")
     p.add_argument("--from", dest="source", type=Path)
+    p.add_argument("--plan", choices=["india", "us"], default="india")
     a = p.parse_args()
+    if a.plan == "us":
+        CASES = cases_us.CASES
     if a.command == "selftest":
         import selftest
-        selftest.main()
+        selftest.main(a.plan)
     elif a.command == "prepare":
         prepare(a.work.resolve(), a.trials, a.only)
     else:

@@ -25,15 +25,15 @@ limits:                                # IRC 401(a)(17) and 415(b), from IRS not
   compensation: {2020: 285000, 2021: 290000, 2022: 305000, 2023: 330000, 2024: 345000, 2025: 350000, 2026: 360000}
   annual_benefit_2026: 290000
 
-assumptions:                           # used for both years unless stated
-  salary_growth: 0.035                 # synthetic
+assumptions:                           # any of these can be {opening: x, closing: y}; a single value is used at both year ends
+  salary_growth: {opening: 0.035, closing: 0.035}       # synthetic
   limit_growth: 0.025                  # synthetic; IRS limits rise with prices
   expected_return: {opening: 0.0650, closing: 0.0650}   # synthetic
   turnover: {under_30: 0.13, age_30_to_39: 0.08, age_40_plus: 0.045}                   # synthetic
   retirement: {55: 0.05, 56: 0.05, 57: 0.05, 58: 0.05, 59: 0.05, 60: 0.08, 61: 0.10, 62: 0.25, 63: 0.18, 64: 0.20}  # synthetic
   married: 0.75                        # synthetic
   spouse_age_gap: 2                    # men are this much older than their wives; synthetic
-  mortality_multiplier: 1.0
+  mortality_multiplier: {opening: 1.0, closing: 1.0}
 
 funding:                               # IRC 430
   segment_rates: [0.0475, 0.0525, 0.0574]       # January 2026, after the ARPA/IIJA corridor

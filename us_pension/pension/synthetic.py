@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 
 from .checks import COLUMNS
+from .engine import on_date
 
 
 def _people(rng, n, ages, svc_max, svc_min, v, sex_f=0.45):
@@ -58,7 +59,8 @@ def generate(folder, cfg, seed=715):
 
     # The year 2025
     keep, events, payments = [], [], []
-    turnover, retire = cfg["assumptions"]["turnover"], cfg["assumptions"]["retirement"]
+    a = on_date(cfg, cfg["dates"]["opening"])
+    turnover, retire = a["turnover"], a["retirement"]
     for r in c0.to_dict("records"):
         when = v0 + pd.Timedelta(days=int(rng.integers(5, 360)))
         part = (when - v0).days / 365

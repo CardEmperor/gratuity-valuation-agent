@@ -70,6 +70,12 @@ class Mortality:
 
 # ---------------------------------------------------------------- projection
 
+def on_date(cfg, date):
+    """The assumptions for one measurement date. An entry may hold one value, or {opening: x, closing: y}."""
+    which = "closing" if pd.Timestamp(date) >= pd.Timestamp(cfg["dates"]["closing"]) else "opening"
+    return {k: v[which] if isinstance(v, dict) and set(v) == {"opening", "closing"} else v for k, v in cfg["assumptions"].items()}
+
+
 def _pay_limit(cfg, year, growth):
     """Compensation limit by year. At 31 December `year`, next year's limit is known; later ones are projected."""
     known = {int(k): v for k, v in cfg["limits"]["compensation"].items()}
@@ -85,7 +91,7 @@ def project(m, val_date, cfg, mort, kind="PBO", vested_only=False, change=None):
           ACCR  ABO after one more year of service and pay (ACCR - ABO = funding normal cost)
           FULL  all benefits, including those from future service
     """
-    a = {**cfg["assumptions"], **(change or {})}
+    a = {**on_date(cfg, val_date), **(change or {})}
     plan, pen, cb = cfg["plan"], cfg["plan"]["pension"], cfg["plan"]["cash_balance"]
     v, n = pd.Timestamp(val_date), len(m)
     y1 = v.year + 1                                         # first projection year

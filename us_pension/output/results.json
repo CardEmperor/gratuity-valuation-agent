@@ -94,7 +94,10 @@
    "annual_benefit_2026": 290000
   },
   "assumptions": {
-   "salary_growth": 0.035,
+   "salary_growth": {
+    "opening": 0.035,
+    "closing": 0.035
+   },
    "limit_growth": 0.025,
    "expected_return": {
     "opening": 0.065,
@@ -119,7 +122,10 @@
    },
    "married": 0.75,
    "spouse_age_gap": 2,
-   "mortality_multiplier": 1.0
+   "mortality_multiplier": {
+    "opening": 1.0,
+    "closing": 1.0
+   }
   },
   "funding": {
    "segment_rates": [
@@ -225,6 +231,7 @@
    "interest_cost": 10298032.460198967,
    "loss_experience": -629348.5987108946,
    "loss_discount_rate": 940936.4171653688,
+   "loss_assumptions": 0.0,
    "benefits_paid": 9728569.57,
    "closing": 185788206.0167153
   },

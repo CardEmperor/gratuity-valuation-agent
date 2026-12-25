@@ -36,7 +36,7 @@ The US pension version (ASC 715, minimum funding, PBGC premiums) is in [us_pensi
 | `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md) |
 | `references/documents/` | Copies of the laws, standards and tables used. Kept out of Git; the assumptions file links to each source |
 | `tests/` | Code tests: `python -m pytest` |
-| `evals/` | Agent evals. See the [eval report](docs/EVAL_REPORT.md) |
+| `evals/` | Agent evals. See the [India report](docs/EVAL_REPORT.md) and the [US report](us_pension/docs/EVAL_REPORT.md) |
 
 ## Using real data
 

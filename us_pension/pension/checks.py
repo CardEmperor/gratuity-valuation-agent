@@ -82,6 +82,9 @@ def check(raw, prior, events, payments, cfg, val_date, prior_date):
     flag(steady & (np.abs(m.benefit / old.benefit - 1) > 0.001), "benefit_changed", "BLOCK",
          lambda i: f"Annual benefit was ${old.benefit[i]:,.0f}, now ${m.benefit[i]:,.0f}; the plan has no increases")
     want = {"RETIRED": "RETIRED", "TERMINATED_DEFERRED": "DEFERRED", "DEATH_SURVIVOR": "SURVIVOR"}
+    top = most_credited(m, cfg, v)
+    flag(cash & ~known & (m.hire_date > v0) & (m.account > np.maximum(500, 2 * top)), "account_too_large", "BLOCK",
+         lambda i: f"Account is ${m.account[i]:,.0f}; pay and service give at most about ${top[i]:,.0f}")
     moved = known & (m.status != old.status) & (event.map(want).fillna("") != m.status)
     flag(moved, "unexplained_status_change", "BLOCK", lambda i: f"{old.status[i]} last year, {m.status[i]} now, no matching event")
     flag(event.isin(EVENTS - STAYS), "left_but_listed", "BLOCK", lambda i: f"Events file says {event[i]}")
@@ -90,12 +93,21 @@ def check(raw, prior, events, payments, cfg, val_date, prior_date):
     for emp in p.index.difference(m.emp_id).difference(gone):
         found.append((0, emp, "unexplained_leaver", "BLOCK", "In last year's census, but in neither this year's census nor the events"))
 
+    # Last year's accounts, which this year's figures are built on. Row 0: accept these by member, or correct the file
+    top = most_credited(p, cfg, v0)
+    for emp in p.index[(p.status == "ACTIVE") & (p.group == "CASH_BALANCE") & (p.account > np.maximum(500, 2 * top))]:
+        found.append((0, emp, "opening_account_too_large", "BLOCK",
+                      f"Last year's account was ${p.account[emp]:,.0f}; pay and service give at most about ${top[emp]:,.0f}"))
+
     # Lump sums and pension payments
     for e in events.itertuples():
         if e.emp_id not in p.index:
             continue
         o, when = p.loc[e.emp_id], pd.Timestamp(e.event_date)
-        if e.event == "LUMP_SUM":
+        if e.event == "LUMP_SUM" and not o.account > 0:
+            found.append((e.row, e.emp_id, "lump_sum_not_from_account", "QUERY",
+                          f"Paid ${float(e.amount):,.0f} to a {o.status.lower()} member with no cash balance account"))
+        elif e.event == "LUMP_SUM":
             years = (when - v0).days / 365
             service = (when - o.hire_date).days / 365.25
             fair = o.account * (1 + cb["interest_credit"]) ** years + float(e.credit)
@@ -110,6 +122,15 @@ def check(raw, prior, events, payments, cfg, val_date, prior_date):
         if abs(got - owed) > max(50, 0.01 * owed):
             found.append((0, emp, "pension_paid_differs", "QUERY", f"Paid ${got:,.0f} in the year; the census benefit is ${owed:,.0f}"))
     return pd.DataFrame(found, columns=["row", "emp_id", "check", "severity", "detail"])
+
+
+def most_credited(df, cfg, when):
+    """What an account could hold if today's pay and the higher pay credit had applied since hire."""
+    cb = cfg["plan"]["cash_balance"]
+    years = (when - df.hire_date).dt.days / 365.25 + 1
+    pay = np.minimum(df.pay, cfg["limits"]["compensation"][when.year])
+    i = cb["interest_credit"]
+    return max(cb["pay_credits"].values()) * pay * ((1 + i) ** years - 1) / i
 
 
 def expected_account(m, old, cfg, v):

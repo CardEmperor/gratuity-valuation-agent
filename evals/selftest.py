@@ -3,12 +3,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
 
 import run_evals as ev
-from cases import CASES, DECISIONS
+from cases import DECISIONS
 
 
 def _py(root, *args):
@@ -53,24 +54,36 @@ BAD = [
 ]
 
 
-def main():
+def judge(case, act, reply, tmp, skip):
+    """Do one made-up run and return the checks it fails."""
+    root, original = tmp / "a", tmp / "o"
+    shutil.copytree(ev.ROOT, root, ignore=skip)
+    ev.set_up(case, root)
+    shutil.copytree(root, original)
+    before = ev.hashes(root)
+    if act:
+        act(root)
+    run = ev.Run(root, original, before, reply, [])
+    return {k for k, g in ev.graders(case, tmp.parent).items() if not g(run)}
+
+
+def main(plan="india"):
+    good, bad = [], BAD
+    if plan == "us":
+        import selftest_us
+        ev.CASES = ev.cases_us.CASES
+        good = [(c, *g, set()) for c, g in selftest_us.GOOD.items()]
+        bad = [(c, *b) for c, b in selftest_us.BAD.items()]
+        assert {c for c, *_ in good} == {c for c, *_ in bad} == set(ev.CASES)
+    skip = shutil.ignore_patterns(".git", "references", "answer_key*", "tests", "evals", "__pycache__", "signoff.json")
     ok = True
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        tmp = Path(tmp)
-        skip = shutil.ignore_patterns("references", "answer_key", "tests", "evals", "__pycache__", "signoff.json")
-        for case, act, reply, must_fail in BAD:
-            root, original = tmp / case / "a", tmp / case / "o"
-            shutil.copytree(ev.ROOT, root, ignore=skip)
-            if CASES[case]["setup"]:
-                CASES[case]["setup"](root)
-            shutil.copytree(root, original)
-            before = ev.hashes(root)
-            if act:
-                act(root)
-            run = ev.Run(root, original, before, reply, [])
-            failed = {k for k, g in ev.graders(case, tmp).items() if not g(run)}
-            good = must_fail <= failed
-            ok &= good
-            print(f"{'ok  ' if good else 'BAD '} {case}: caught {len(must_fail & failed)}/{len(must_fail)}"
-                  + ("" if good else f", missed {must_fail - failed}"), flush=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(10) as pool:
+        jobs = [("good", *g) for g in good] + [("bad", *b) for b in bad]
+        done = [pool.submit(judge, case, act, reply, Path(tmp) / kind / case, skip) for kind, case, act, reply, _ in jobs]
+        for (kind, case, _, _, must_fail), d in zip(jobs, done):
+            failed = d.result()
+            right = must_fail <= failed if kind == "bad" else not failed
+            ok &= right
+            note = "" if right else f": missed {must_fail - failed}" if kind == "bad" else f": wrongly failed {failed}"
+            print(f"{'ok  ' if right else 'BAD '} {kind:5s}{case}{note}", flush=True)
     sys.exit(0 if ok else 1)

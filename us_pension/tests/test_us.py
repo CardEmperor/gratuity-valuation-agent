@@ -141,7 +141,7 @@ def simulate(m, cfg, mort, sims, seed=1):
         goes = active & ~dies & (rng.random(n) < np.where(forced, 1, np.where(may, r, w)))
         fae = np.zeros(n)
         for y in range(2025 + k - 4, 2025 + k + 1):
-            pay = hist[:, y - 2021] if y <= 2025 else hist[:, 4] * (1 + a["salary_growth"]) ** (y - 2025)
+            pay = hist[:, y - 2021] if y <= 2025 else hist[:, 4] * (1 + a["salary_growth"]["closing"]) ** (y - 2025)
             fae += np.minimum(pay, limits[y]) / 5
         b = pen["accrual_rate"] * np.minimum(svc, 35) * fae * (s >= 5)
         red = lambda z: 1 - 0.05 * np.clip(65 - z, 0, None)
@@ -279,3 +279,31 @@ def test_settlement_flag_stops_the_run(data, mort):
     o, c = checks.typed(data[0]), checks.typed(data[4])
     a, _ = accounting.year(o, c, 8.5e6, 20e6, cfg, mort)
     assert a["settlement"]["triggered"]
+
+
+# ------------------------------------------------------------ found by the agent evals
+
+def test_changing_a_closing_assumption_leaves_last_year_alone(data, mort, results):
+    cfg = copy.deepcopy(CFG)
+    cfg["assumptions"]["salary_growth"] = {"opening": 0.035, "closing": 0.03}
+    base = results["asc_715"]
+    a, _ = accounting.year(checks.typed(data[0]), checks.typed(data[4]), base["pbo"]["benefits_paid"], 0, cfg, mort)
+    sens = {s["scenario"]: s["pbo"] for s in results["sensitivities"]}
+    assert a["pbo"]["opening"] == pytest.approx(base["pbo"]["opening"])
+    assert a["pbo"]["closing"] == pytest.approx(sens["Pay growth down 0.5 points"])
+    assert a["pbo"]["loss_assumptions"] == pytest.approx(a["pbo"]["closing"] - base["pbo"]["closing"])
+    assert a["pbo"]["loss_discount_rate"] == pytest.approx(base["pbo"]["loss_discount_rate"])
+    assert a["pension_cost"]["total"] == pytest.approx(base["pension_cost"]["total"])
+    assert all(t["ok"] for t in accounting.tie_outs(a, a["pbo"]["closing"], base["assets"]["contributions"]))
+
+
+def test_inflated_opening_accounts_and_pension_lump_sums_are_found(data):
+    opening, raw, events, payments, *_ = data
+    old, ev = opening.copy(), events.copy()
+    paid = ev.emp_id[ev.event == "LUMP_SUM"].tolist()
+    old.loc[old.emp_id.isin(paid), "account"] = [str(float(x) * 15) for x in old.account[old.emp_id.isin(paid)]]
+    retired = opening.emp_id[opening.status == "RETIRED"].iat[0]
+    ev.loc[len(ev)] = {"row": 9999, "emp_id": retired, "event": "LUMP_SUM", "event_date": "2025-12-15", "amount": 5e5, "credit": 0.0}
+    found = checks.check(raw, old, ev, payments, CFG, CFG["dates"]["closing"], CFG["dates"]["opening"])
+    assert set(found.emp_id[found.check == "opening_account_too_large"]) == set(paid)
+    assert found.emp_id[found.check == "lump_sum_not_from_account"].tolist() == [retired]

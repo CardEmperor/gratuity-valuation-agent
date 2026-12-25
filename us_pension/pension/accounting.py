@@ -29,17 +29,21 @@ def gain_loss_amortization(net_loss, pbo, assets, corridor, years):
     return np.sign(net_loss) * max(abs(net_loss) - edge, 0) / years, edge
 
 
-def year(opening, closing, payments, lump_sums, cfg, mort):
+def year(opening, closing, payments, lump_sums, cfg, mort, mort_opening=None):
     d, a, acc = cfg["dates"], cfg["assets"], cfg["accounting"]
-    o, _ = measure(opening, d["opening"], cfg, mort)
+    before = mort_opening or mort
+    o, _ = measure(opening, d["opening"], cfg, before)
     c, f1 = measure(closing, d["closing"], cfg, mort)
     paid = payments + lump_sums
     i0, sc = o["discount_rate"], o["service_cost_next_year"]
     interest = (o["pbo"] + sc) * i0 - paid * ((1 + i0) ** 0.5 - 1)
     expected = o["pbo"] + sc + interest - paid
-    same_rate = e.present_value(f1, e.flat(i0)).sum()
+    # Experience and the discount rate are measured on last year's assumptions; changes to the others come last
+    on_old, f_old = value(closing, d["closing"], cfg, before, e.hqm_curve(d["closing"]), change=e.on_date(cfg, d["opening"]))
+    same_rate = e.present_value(f_old, e.flat(i0)).sum()
     pbo = {"opening": o["pbo"], "service_cost": sc, "interest_cost": interest,
-           "loss_experience": same_rate - expected, "loss_discount_rate": c["pbo"] - same_rate,
+           "loss_experience": same_rate - expected, "loss_discount_rate": on_old - same_rate,
+           "loss_assumptions": c["pbo"] - on_old,
            "benefits_paid": paid, "closing": c["pbo"]}
 
     contributions = sum(a["contributions"].values())
@@ -55,7 +59,7 @@ def year(opening, closing, payments, lump_sums, cfg, mort):
             "net_loss_amortization": amort}
     cost["other_components"] = sum(cost.values()) - sc
     cost["total"] = sc + cost["other_components"]
-    new_loss = pbo["loss_experience"] + pbo["loss_discount_rate"] + eroa - a["actual_return"]
+    new_loss = pbo["loss_experience"] + pbo["loss_discount_rate"] + pbo["loss_assumptions"] + eroa - a["actual_return"]
     oci = {"net_loss_arising": new_loss, "net_loss_amortization": -amort, "prior_service_amortization": -psc}
     oci["total"] = sum(oci.values())
     aoci = {"opening_net_loss": acc["opening_net_loss"], "opening_prior_service_cost": acc["opening_prior_service_cost"],
@@ -98,7 +102,7 @@ def finish_next_year(r, contributions, cfg):
 
 def sensitivities(m, cfg, mort, mort_low, base):
     d = cfg["dates"]["closing"]
-    disc, a = e.hqm_curve(d), cfg["assumptions"]
+    disc, a = e.hqm_curve(d), e.on_date(cfg, d)
     sooner = {k: min(1.0, v * 1.25) for k, v in a["retirement"].items()}
     leave = {k: v * 1.25 for k, v in a["turnover"].items()}
     runs = [("Discount rate up 0.5 points", dict(shift=0.005)), ("Discount rate down 0.5 points", dict(shift=-0.005)),
@@ -119,7 +123,7 @@ def tie_outs(r, per_member, contributions):
     cost, oci = r["pension_cost"], r["oci"]
     tests = {
         "PBO movement reaches the closing PBO": p["opening"] + p["service_cost"] + p["interest_cost"] + p["loss_experience"]
-        + p["loss_discount_rate"] - p["benefits_paid"] - p["closing"],
+        + p["loss_discount_rate"] + p["loss_assumptions"] - p["benefits_paid"] - p["closing"],
         "Asset movement reaches the closing assets": a["opening"] + a["actual_return"] + a["contributions"] - a["benefits_paid"] - a["closing"],
         "Member results add up to the PBO": per_member - p["closing"],
         "Shortfall change equals cost plus OCI less contributions": fs["opening_shortfall"] + cost["total"] + oci["total"]

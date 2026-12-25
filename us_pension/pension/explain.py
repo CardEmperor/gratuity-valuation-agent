@@ -16,6 +16,8 @@ def explain(r):
     a, f, b = r["asc_715"], r["funding"], r["pbgc"]
     p, s, c, fs, aoci = a["pbo"], a["assets"], a["pension_cost"], a["funded_status"], a["aoci"]
     sens = {x["scenario"]: x for x in r["sensitivities"]}
+    other = (f"Changes to the other assumptions {moved(p['loss_assumptions'])} {m(p['loss_assumptions'])}. "
+             if abs(p["loss_assumptions"]) >= 1 else "")
     down, d = sens["Discount rate down 0.5 points"], r["data"]
     return [
         ("The result", f"On {r['closing_date_text']} the plan owed its {a['closing']['members']:,} members pensions worth {m(p['closing'])} "
@@ -27,7 +29,7 @@ def explain(r):
         ("Why it changed", f"Another year of service added {m(p['service_cost'])} and interest added {m(p['interest_cost'])}. The plan paid "
          f"{m(p['benefits_paid'])} in benefits. A change in bond yields {moved(p['loss_discount_rate'])} {m(p['loss_discount_rate'])}: the average "
          f"discount rate went from {a['opening']['discount_rate']:.2%} to {a['closing']['discount_rate']:.2%}. Members' actual pay, retirements and deaths "
-         f"{moved(p['loss_experience'])} {m(p['loss_experience'])}. Investments earned {m(s['actual_return'])}, against the {m(c['expected_return'])} expected."),
+         f"{moved(p['loss_experience'])} {m(p['loss_experience'])}. {other}Investments earned {m(s['actual_return'])}, against the {m(c['expected_return'])} expected."),
         ("Effect on profit", f"The pension cost for the year is {m(c['total'])}. Of this, {m(c['service_cost'])} is service cost, shown with "
          f"other pay costs. The rest is shown separately, outside operating profit where one is reported. Gains and losses not yet charged to profit stand at "
          f"{m(aoci['closing_total'])} in accumulated other comprehensive income."),
