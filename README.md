@@ -15,6 +15,11 @@ To run it on your own computer, start this in the project folder and open http:/
 python -m http.server 8123 --bind 127.0.0.1
 ```
 
+## Law and rate checker
+
+Every Monday, GitHub reads official Indian and US sources and opens an issue when a law, rule or rate has changed. It drafts
+corrections for a person to approve and never changes the live site. See [what it covers and what it can miss](docs/LAW_WATCH.md).
+
 ## Run it
 
 ```powershell
@@ -46,7 +51,8 @@ The US pension version (ASC 715, minimum funding, PBGC premiums) is in [us_pensi
 | `gratuity/` | The engine: `data_checks`, `valuation`, `movement`, `disclosures`, `explain`, `report`, `signoff`, `synthetic` |
 | `output/` | Report, workbook, explanation, findings, per-member results, `results.json` |
 | `webapp/` | The web page, its chat, and `app_layer.py`, which connects the page to both engines |
-| `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md), [web app](docs/WEB_APP.md) |
+| `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md), [web app](docs/WEB_APP.md), [law and rate checker](docs/LAW_WATCH.md) |
+| `law_watch/` | The law and rate checker, run weekly by `.github/workflows/law-watch.yml` |
 | `references/documents/` | Copies of the laws, standards and tables used. Kept out of Git; the assumptions file links to each source |
 | `tests/` | Code tests: `python -m pytest` |
 | `evals/` | Agent evals. See the [India report](docs/EVAL_REPORT.md) and the [US report](us_pension/docs/EVAL_REPORT.md) |

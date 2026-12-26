@@ -1,0 +1,23 @@
+# What the checker watches. The page addresses and how each page is read are in sources.py.
+
+# Documents published up to these dates have been looked at. Move a date forward once a person has read what came since.
+reviewed_through:
+  india: 2026-12-26       # titles on the Labour Codes page; the gratuity and wage answers in the FAQs of 22 Dec 2026 were read
+  us: 2025-12-31          # so the first run lists every 2026 pension rule from the IRS and PBGC
+
+# Sections of the ministry's Labour Codes page that do not bear on gratuity
+india_skip_sections: ["Industrial Relations Code", "Occupational Safety"]
+india_skip_titles: ["Industrial Relation", "Occupational Safety"]
+
+# Routine notices about figures this engine does not use
+us_skip_titles: ["Interest Assumptions for Valuing Benefits"]
+
+# Latest public law cited in each section when the engine was written (Cornell's copy of the US Code)
+law_sections:
+  IRC 401: {url: "https://www.law.cornell.edu/uscode/text/26/401", latest: [117, 328]}
+  IRC 411: {url: "https://www.law.cornell.edu/uscode/text/26/411", latest: [117, 328]}
+  IRC 415: {url: "https://www.law.cornell.edu/uscode/text/26/415", latest: [117, 328]}
+  IRC 417: {url: "https://www.law.cornell.edu/uscode/text/26/417", latest: [113, 295]}
+  IRC 430: {url: "https://www.law.cornell.edu/uscode/text/26/430", latest: [117, 328]}
+  IRC 436: {url: "https://www.law.cornell.edu/uscode/text/26/436", latest: [113, 295]}
+  ERISA 4006: {url: "https://www.law.cornell.edu/uscode/text/29/1306", latest: [117, 328]}

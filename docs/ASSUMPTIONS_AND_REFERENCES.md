@@ -62,6 +62,7 @@ copyrighted; use the links.
 | Payment of Gratuity Act, 1972 | `Payment_of_Gratuity_Act_1972.pdf` | [Ministry](https://www.labour.gov.in/static/uploads/2025/06/23e3be0e31de495acd1698ed85007ec1.pdf) |
 | Ind AS 19 | `IndAS19_text_ca2013.html` | [ca2013.com copy](https://ca2013.com/rule/indian-accounting-standard-ind-19-2/) |
 | AS 15 (Revised 2005) | `ICAI_AS15_Revised_2005.pdf` | [IAI copy](https://www.actuariesindia.org/sites/default/files/2022-08/accounting_standards_as15new.pdf) |
+| Labour Ministry additional FAQs, 22 Dec 2026 | | [Ministry](https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf) |
 | ICAI FAQs on the Labour Codes | | [Taxguru copy](https://taxguru.in/corporate-law/faqs-key-accounting-implications-arising-labour-codes.html) |
 | APS 27, Employee Benefits | `IAI_APS27_Employee_Benefits.pdf` | [IAI](https://actuariesindia.org/sites/default/files/inline-files/APS-27-Employee-Benefits.pdf) |
 | IALM 2012-14 Ultimate | `IAI_IALM_2012_14_Ult.pdf` | [IAI](https://actuariesindia.org/mortality-table) |
@@ -76,7 +77,7 @@ copyrighted; use the links.
 ## Not verified
 
 - **Special allowance.** The Code does not list it as excluded, so it may count as wages in full. The Ministry's FAQs do
-  not treat it that way, and say the Code prevails over them. This is the largest judgement in the valuation.
+  not treat it that way (the FAQs of 22 December 2026 repeat this, wages question 10), and say the Code prevails over them. This is the largest judgement in the valuation.
 - **PFRDA Act and bond yields.** Read through search summaries. The official PFRDA PDF would not download.
 - **Bond yield on 31 March 2026.** ICRA quotes one for that day; another source says the market was closed.
 - **ICAI FAQs.** Read on Taxguru, not on ICAI's own site.
