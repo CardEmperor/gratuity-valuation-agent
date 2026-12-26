@@ -1,6 +1,7 @@
 numpy
 pandas
 PyYAML
+scipy
 openpyxl
 python-docx
 pytest

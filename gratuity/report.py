@@ -162,7 +162,7 @@ def write_word(path, r, text, sign):
     doc.add_paragraph(f"{r['entity']}, as at {r['closing_date_text']}")
     run = doc.add_paragraph().add_run(BANNER[sign["status"]])
     run.bold, run.font.color.rgb = True, RGBColor(0xB0, 0x20, 0x20) if sign["status"] != "APPROVED" else RGBColor(0x1E, 0x6B, 0x3A)
-    doc.add_paragraph("The employer, members and fund in this report are synthetic. Purpose: to measure the gratuity "
+    doc.add_paragraph(("" if r.get("own_data") else "The employer, members and fund in this report are synthetic. ") + "Purpose: to measure the gratuity "
                       "obligation for financial reporting under Ind AS 19 or AS 15. It is not a funding "
                       "recommendation, and no third party may rely on it. Amounts are in Rs lakh unless stated; "
                       "brackets show negative amounts.")
@@ -265,7 +265,7 @@ def write_excel(path, r, out_dir, sign):
     ws = sheet("Summary", True)
     ws["A1"], ws["A1"].font = f"Gratuity valuation: {r['entity']}, {r['closing_date_text']}", Font(bold=True, size=14)
     ws["A2"], ws["A2"].font = BANNER[sign["status"]], Font(bold=True, color="B02020")
-    ws["A3"] = "Rs lakh. All data is synthetic."
+    ws["A3"] = "Rs lakh." if r.get("own_data") else "Rs lakh. All data is synthetic."
     row = put(ws, *t["indas_bs"][2:], 5)
     row = put(ws, *t["indas_pl"][2:], row + 1)
     row = put(ws, ("Reconciliation (difference in rupees)", "Result"),

@@ -3,6 +3,18 @@
 Checks member data, values an Indian gratuity plan, drafts Ind AS 19 and AS 15 tables, explains the result
 in plain English, and waits for an actuary to sign. All data here is synthetic.
 
+## Web app
+
+A web page for both countries that needs no Claude account, no installation and no server:
+**https://cardemperor.github.io/gratuity-valuation-agent/** (works once GitHub Pages is turned on for this repository).
+It runs the same Python engines inside the visitor's browser. See [the web app notes](docs/WEB_APP.md).
+
+To run it on your own computer, start this in the project folder and open http://localhost:8123:
+
+```powershell
+python -m http.server 8123 --bind 127.0.0.1
+```
+
 ## Run it
 
 ```powershell
@@ -33,7 +45,8 @@ The US pension version (ASC 715, minimum funding, PBGC premiums) is in [us_pensi
 | `data/reference/` | IALM 2012-14 mortality rates, ages 18 to 70 |
 | `gratuity/` | The engine: `data_checks`, `valuation`, `movement`, `disclosures`, `explain`, `report`, `signoff`, `synthetic` |
 | `output/` | Report, workbook, explanation, findings, per-member results, `results.json` |
-| `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md) |
+| `webapp/` | The web page, its chat, and `app_layer.py`, which connects the page to both engines |
+| `docs/` | [Assumptions and references](docs/ASSUMPTIONS_AND_REFERENCES.md), [US version](docs/US_VERSION.md), [web app](docs/WEB_APP.md) |
 | `references/documents/` | Copies of the laws, standards and tables used. Kept out of Git; the assumptions file links to each source |
 | `tests/` | Code tests: `python -m pytest` |
 | `evals/` | Agent evals. See the [India report](docs/EVAL_REPORT.md) and the [US report](us_pension/docs/EVAL_REPORT.md) |

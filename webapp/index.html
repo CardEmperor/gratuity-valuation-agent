@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratuity and pension valuation</title>
+<meta name="description" content="Value an Indian gratuity plan or a US pension plan in your browser. Your data stays on your device.">
+<meta name="color-scheme" content="light dark">
+<!-- The page itself may only talk to the hosts that serve its code and the optional AI model. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23175c55'/%3E%3Cpath d='M4 12V8m4 4V4m4 8V6' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="brand" id="home" type="button">Plan valuation</button>
+  <div class="switch" id="country-switch" role="group" aria-label="Country" hidden>
+    <button type="button" data-country="india">India</button><button type="button" data-country="us">United States</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="start">
+    <h1>What does your company owe its people?</h1>
+    <p class="lead">Value a gratuity or pension plan from employee records, see why the figure moved, and download draft reports for your actuary.</p>
+    <div class="choices">
+      <button type="button" class="choice" data-country="india"><b>India</b><span>Gratuity under the labour codes, with Ind AS 19 and AS 15 tables</span></button>
+      <button type="button" class="choice" data-country="us"><b>United States</b><span>Pension and cash balance plan, with ASC 715 tables, minimum funding and PBGC premiums</span></button>
+    </div>
+    <ul class="promises">
+      <li><b>Opens with a made-up company</b>, so you can look around first.</li>
+      <li><b>Your files stay on this device.</b> The calculations run in this page, not on a server.</li>
+      <li><b>Every result is a draft</b> until a qualified actuary has reviewed and signed it.</li>
+    </ul>
+  </section>
+
+  <section id="work" hidden>
+    <nav class="steps" aria-label="Steps">
+      <button type="button" data-step="data"><i>1</i>Data</button>
+      <button type="button" data-step="check"><i>2</i>Data check<em id="open-count" hidden></em></button>
+      <button type="button" data-step="assume"><i>3</i>Assumptions</button>
+      <button type="button" data-step="results"><i>4</i>Results</button>
+    </nav>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <div id="panel"></div>
+  </section>
+
+  <div id="busy" role="status" hidden><span class="spin" aria-hidden="true"></span><p id="busy-text"></p><p id="busy-note"></p></div>
+</main>
+
+<button id="chat-open" type="button" hidden>Ask a question</button>
+<aside id="chat" aria-label="Questions and answers" hidden>
+  <header><h2>Ask about this valuation</h2><button type="button" id="chat-close" aria-label="Close chat">✕</button></header>
+  <div id="ai-bar"></div>
+  <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+  <div id="chips"></div>
+  <form id="ask"><label class="sr" for="question">Your question</label><input id="question" autocomplete="off" maxlength="400" placeholder="Type a question"><button>Ask</button></form>
+</aside>
+<div id="tip" role="tooltip" hidden></div>
+<footer><p><a href="https://github.com/CardEmperor/gratuity-valuation-agent" rel="noopener">Code, rules and sources on GitHub</a></p></footer>
+<noscript><p class="notice">This page needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
